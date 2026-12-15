@@ -7,11 +7,11 @@ checkpoint = 'distilbert-base-uncased'
 
 model = DistilBertForSequenceClassification.from_pretrained(
     checkpoint,
-    num_labels=36,
+    num_labels=12,
     problem_type='multi_label_classification'
 )
 training_args = TrainingArguments(
-    output_dir='/results',
+    output_dir='./results',
     num_train_epochs=5,
     per_device_train_batch_size=8,
     load_best_model_at_end=True,
@@ -25,4 +25,3 @@ trainer = Trainer(
     eval_dataset=val_tokens,
     processing_class=tokenizer
 )
-trainer.train()

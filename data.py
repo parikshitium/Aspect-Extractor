@@ -1,4 +1,5 @@
-from datasets import load_dataset, Sequence, Value
+from datasets import load_dataset, Sequence, Value, disable_caching
+disable_caching()
 from collections import Counter
 
 
@@ -46,12 +47,10 @@ for aspect_id in range(12):
         idx += 1
 
 def encode_labels(labels):
-    ls = [0.0 for i in range(36)]
+    ls = [0.0 for i in range(12)]
     for aspect, sentiment in labels:
         aspect_id = aspect2id[aspect]
-        sentiment_id = sentiment2id[sentiment]
-        id = label2id[(aspect_id,sentiment_id)]
-        ls[id] = 1.0
+        ls[aspect_id] = 1.0
     return ls
 
 def map_fn(example):

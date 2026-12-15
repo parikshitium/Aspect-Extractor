@@ -1,7 +1,6 @@
 from transformers import AutoTokenizer
 from data import train_data, val_data, test_data
 
-
 checkpoint = 'distilbert-base-uncased'
 
 tokenizer = AutoTokenizer.from_pretrained(checkpoint)
@@ -13,6 +12,7 @@ def tokenize(data):
         padding='max_length',
         max_length=256
     )
+
 train_tokens = train_data.map(
     tokenize,
     batched=True
