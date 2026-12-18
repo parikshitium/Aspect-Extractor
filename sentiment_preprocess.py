@@ -30,4 +30,3 @@ train_tokens = train_tokens.select_columns(['input_ids','attention_mask','sentim
 val_tokens = val_tokens.select_columns(['input_ids','attention_mask','sentiment_id']).rename_column('sentiment_id','labels').with_format('torch')
 test_tokens = test_tokens.select_columns(['input_ids','attention_mask','sentiment_id']).rename_column('sentiment_id','labels').with_format('torch')
 
-print(train_tokens[0])
